@@ -5,6 +5,12 @@
 **Status**: Draft  
 **Input**: User description: "Создай demo repository для доклада \"AI в ревью кода\". Репозиторий должен демонстрировать процесс review-driven development: есть небольшой пример приложения или библиотеки; есть намеренно неоднозначные изменения; есть review specification; есть guardrails для AI reviewer; есть CODEOWNERS; есть шаблоны PR и review checklist; есть плохой PR example и хороший PR example; есть CI checks, которые проверяют наличие spec artifacts; цель — показать, как AI-ревьюер использует спеки, а не просто пишет субъективные комментарии. Не фокусируйся на конкретном tech stack на этом этапе. Опиши что должно быть в репозитории и почему."
 
+## Clarifications
+
+### Session 2026-05-08
+
+- Q: What findings count as Blockers in the demo review process? → A: Blockers are limited to security, correctness, data-loss, forbidden public API changes, missing required spec artifacts, or CODEOWNERS/scope guardrail violations.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Demonstrate Spec-Grounded Review (Priority: P1)
@@ -130,6 +136,11 @@ approving owner-controlled decisions or requiring unrelated fixes.
 - **CODEOWNERS/Human Decisions**: The repository must include ownership metadata
   that demonstrates human decision boundaries. AI reviewers may identify when an
   owned area is touched, but must not approve, reject, or override the owner.
+- **Blocker Definition**: AI reviewers may mark findings as Blockers only for
+  security risks, correctness risks, data-loss risks, public API changes that
+  lack explicit specification approval, missing required spec artifacts, or
+  CODEOWNERS and scope guardrail violations. All other findings must be labeled
+  as Recommendations.
 
 ### Functional Requirements
 
@@ -172,6 +183,10 @@ approving owner-controlled decisions or requiring unrelated fixes.
   comment is treated as a recommendation rather than a blocker.
 - **FR-015**: Repository MUST provide at least one example where security,
   correctness, or data-loss risk is treated as a blocker.
+- **FR-016**: Repository MUST define Blocker examples using only the approved
+  blocker categories: security, correctness, data-loss, forbidden public API
+  change, missing required spec artifact, or CODEOWNERS/scope guardrail
+  violation.
 
 ### Key Entities *(include if feature involves data)*
 
