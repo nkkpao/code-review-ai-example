@@ -1,0 +1,8 @@
+# Demo repository ownership boundaries.
+
+/docs/ @review-spec-owner
+/src/ @sample-code-owner
+/tests/ @test-owner
+/examples/ @demo-owner
+/.github/workflows/ @ci-owner
+/.github/CODEOWNERS @repo-maintainer
